@@ -35,9 +35,12 @@
 pub mod config;
 pub mod exchange;
 pub mod execution;
+pub mod ml;
 pub mod orderbook;
 pub mod risk;
+pub mod startup;
 pub mod strategy;
+pub mod trading;
 pub mod utils;
 
 /// prelude module for convenient imports
@@ -49,9 +52,13 @@ pub mod prelude {
     pub use crate::execution::{
         ExecutionEngine, ExecutionMode, ExecutionResult, PaperTradingEngine,
     };
+    pub use crate::ml::{
+        FeatureExtractor, MarketFeatures, MlPredictor, OrderbookSnapshot, PredictorConfig,
+    };
     pub use crate::orderbook::{Orderbook, OrderbookLevel};
     pub use crate::risk::{RiskManager, RiskStatus};
     pub use crate::strategy::arbitrage::{ArbitrageDetector, ArbitrageOpportunity};
+    pub use crate::strategy::MlEnhancedArbitrage;
     pub use crate::utils::decimal::{Fee, Price, Quantity};
     pub use crate::utils::error::{HftError, Result};
 }
