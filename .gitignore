@@ -38,6 +38,10 @@ coverage/
 # Benchmark results (can be large)
 target/criterion/
 
+# ML models (trained locally, kept via .gitkeep)
+models/*.json
+!models/.gitkeep
+
 # Documentation build
 target/doc/
 

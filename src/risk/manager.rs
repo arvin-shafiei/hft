@@ -207,7 +207,7 @@ impl DailyLossTracker {
 
         if *current < -self.max_daily_loss {
             error!(
-                "⚠️ DAILY LOSS LIMIT EXCEEDED: {} (limit: -{})",
+                "DAILY LOSS LIMIT EXCEEDED: {} (limit: -{})",
                 *current, self.max_daily_loss
             );
         }
@@ -540,7 +540,7 @@ impl RiskManager {
     pub fn set_enforce(&mut self, enforce: bool) {
         self.enforce_checks = enforce;
         if !enforce {
-            warn!("⚠️ Risk checks DISABLED - use with caution!");
+            warn!("Risk checks DISABLED - use with caution!");
         }
     }
 

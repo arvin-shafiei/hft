@@ -320,7 +320,7 @@ impl Settings {
 
         // warn about live mode
         if self.app.trading_mode.is_live() && self.app.execute_orders {
-            tracing::warn!("⚠️  Running in LIVE mode with order execution ENABLED!");
+            tracing::warn!("Running in LIVE mode with order execution ENABLED!");
         }
 
         // check at least one exchange enabled

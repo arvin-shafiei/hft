@@ -28,7 +28,7 @@ use rust_decimal::Decimal;
 use rust_decimal_macros::dec;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use tracing::{debug, info};
+use tracing::debug;
 
 use crate::exchange::traits::{Exchange, Order, Side};
 use crate::orderbook::Orderbook;
@@ -218,8 +218,8 @@ impl ArbitrageDetector {
             return None;
         }
 
-        info!(
-            "🎯 ARBITRAGE: {} - Buy {} @ {:.2}, Sell {} @ {:.2}, Qty: {:.6}, Profit: {:.4} ({:.2} bps)",
+        debug!(
+            "ARBITRAGE: {} - Buy {} @ {:.2}, Sell {} @ {:.2}, Qty: {:.6}, Profit: {:.4} ({:.2} bps)",
             symbol, ask_exchange, ask_price, bid_exchange, bid_price, trade_qty, profit, profit_bps
         );
 
