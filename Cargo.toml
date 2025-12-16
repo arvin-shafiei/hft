@@ -1,0 +1,109 @@
+[package]
+name = "hft"
+version = "0.1.0"
+edition = "2021"
+authors = ["HFT Developer"]
+description = "High-Frequency Trading System for Crypto Arbitrage"
+license = "MIT"
+repository = "https://github.com/example/hft"
+keywords = ["trading", "hft", "crypto", "arbitrage", "finance"]
+categories = ["finance", "algorithms"]
+
+[dependencies]
+# Async runtime - full features for timers, IO, sync primitives
+tokio = { version = "1.34", features = ["full"] }
+
+# WebSocket client with TLS support
+tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
+futures-util = "0.3"
+
+# HTTP client for REST API calls
+reqwest = { version = "0.11", features = ["json", "native-tls"] }
+
+# Serialization/Deserialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# CRITICAL: Precise decimal arithmetic for financial calculations
+# NEVER use f64 for prices/quantities - floating point errors cause real money losses
+rust_decimal = { version = "1.33", features = ["serde", "serde-with-str"] }
+rust_decimal_macros = "1.33"
+
+# Configuration management
+config = "0.13"
+toml = "0.8"
+
+# Structured logging and tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Cryptographic signing for API authentication (HMAC-SHA256)
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.21"
+
+# High-performance channels for inter-component communication
+crossbeam-channel = "0.5"
+tokio-stream = "0.1"
+
+# Async trait support
+async-trait = "0.1"
+
+# URL handling for WebSocket connections
+url = "2.5"
+
+# Environment variable loading
+dotenvy = "0.15"
+
+# UUID for order IDs
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Parking lot for faster mutexes
+parking_lot = "0.12"
+
+[dev-dependencies]
+# Benchmarking
+criterion = { version = "0.5", features = ["html_reports"] }
+
+# Mocking for tests
+mockall = "0.12"
+
+# Tokio test utilities
+tokio-test = "0.4"
+
+# Property-based testing
+proptest = "1.4"
+
+[[bin]]
+name = "hft"
+path = "src/main.rs"
+
+[[bench]]
+name = "orderbook"
+harness = false
+
+[[bench]]
+name = "strategy"
+harness = false
+
+[profile.release]
+# Maximum optimization for production
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.bench]
+# Similar to release but keep debug info for profiling
+inherits = "release"
+debug = true
+strip = false

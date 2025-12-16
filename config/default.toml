@@ -1,0 +1,57 @@
+# HFT Trading System Configuration
+# =================================
+#
+# Non-sensitive settings only. API keys go in .env file!
+# See .env.example for credential setup.
+#
+# Override with environment variables: HFT_<SECTION>__<KEY>=value
+
+# =============================================================================
+# Application Settings
+# =============================================================================
+[app]
+name = "hft"
+environment = "development"
+trading_mode = "paper"  # paper | testnet | live
+execute_orders = false  # Extra safety: must be true to place real orders
+
+# =============================================================================
+# Trading Settings
+# =============================================================================
+[trading]
+symbols = ["BTCUSDT", "ETHUSDT"]
+min_profit_bps = "10"     # Minimum profit in basis points (1 bp = 0.01%)
+min_quantity = "0.001"    # Minimum trade size (base asset)
+max_quantity = "0.01"     # Maximum trade size (base asset)
+max_data_age_ms = 1000    # Stale data threshold (ms)
+order_timeout_ms = 5000   # Order fill timeout (ms)
+
+# =============================================================================
+# Risk Management
+# =============================================================================
+[risk]
+max_position_size = "0.1"     # Max position per asset (base currency)
+max_daily_loss = "50"         # Kill switch trigger (quote currency)
+max_orders_per_second = 10.0  # Rate limit
+kill_switch_enabled = true
+
+# =============================================================================
+# Exchange Settings (credentials in .env)
+# =============================================================================
+[exchanges.binance]
+enabled = true
+testnet = false
+
+[exchanges.coinbase]
+enabled = true
+sandbox = false
+
+[exchanges.kraken]
+enabled = false
+
+# =============================================================================
+# Logging
+# =============================================================================
+[logging]
+level = "info"
+json_format = false

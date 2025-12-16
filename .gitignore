@@ -1,0 +1,51 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment and secrets - NEVER commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Logs
+logs/
+*.log
+
+# Database files
+*.db
+*.sqlite
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+*.profraw
+*.profdata
+
+# Benchmark results (can be large)
+target/criterion/
+
+# Documentation build
+target/doc/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# API keys and credentials
+api_keys.toml
+credentials.toml
