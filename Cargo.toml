@@ -69,6 +69,18 @@ uuid = { version = "1.6", features = ["v4", "serde"] }
 # Parking lot for faster mutexes
 parking_lot = "0.12"
 
+# SmartCore for ML predictions (pure Rust gradient boosting)
+# No native library required - works out of the box
+smartcore = { version = "0.3", features = ["serde"], optional = true }
+
+# Additional ML utilities
+ndarray = "0.15"
+
+[features]
+default = []
+# Enable ML model support with SmartCore
+ml = ["smartcore"]
+
 [dev-dependencies]
 # Benchmarking
 criterion = { version = "0.5", features = ["html_reports"] }

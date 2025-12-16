@@ -136,6 +136,13 @@ pub enum HftError {
     /// internal error (bug)
     #[error("Internal error: {0}")]
     Internal(String),
+
+    // =========================================================================
+    // ML errors
+    // =========================================================================
+    /// ML model not loaded
+    #[error("ML model error: {0}")]
+    MlError(String),
 }
 
 /// result type alias using HftError
